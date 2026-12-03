@@ -4,20 +4,62 @@
     "href": "posts/2026-12-04-hello/index.html",
     "title": "Why this blog",
     "section": "",
-    "text": "I am starting this blog for one reason: writing forces me to learn. If I cannot explain a paper in plain words, I have not understood it yet.\nWhat to expect here:\n\nReading notes on papers in machine learning for biology.\nExplainers on methods I am learning, from language models to embodied AI.\nSmall reproductions: the core result of a paper, rebuilt in a short script.\n\nNew posts arrive through the RSS feed."
+    "text": "This post answers one question: why write a public blog when private notes are easier?\nBecause private notes let me cheat. In my own notes I can write “the method is basically X” and move on, and nobody asks what “basically” is hiding. A post that someone else might read has to define its terms, say where each number comes from, and admit what I am not sure about. If I cannot write that post, I have not understood the paper yet.\nPosts come in four kinds:\n\nPaper notes: what a paper asks, what it does, and whether the evidence supports the claim.\nExplainers: one method, built up from the beginning, with the maths and a short piece of code.\nSmall reproductions: the main result of a paper, rebuilt on public data in a script short enough to read.\nOpinions: a few paragraphs with my view on a paper, a result or a trend.\n\nPosts about what I work on will usually be the detailed ones, and posts about the rest of AI will usually be opinions. Neither is a rule.\nWhat I am working on now, and the topics I follow, are on the About page. New posts arrive through the RSS feed.\n\n\n\nReuseCC BY 4.0"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "I am Lijiayu Deng. I write here to make myself learn something new regularly, and to explain it clearly enough that someone else can follow.\nTopics: machine learning for biology, large language models, embodied AI, general machine learning and computer vision.\n\nGitHub: LijiayuDeng"
+    "text": "I am Lijiayu Deng. At the moment I work on machine learning for single-cell biology, mostly perturbation modelling: predicting how a cell’s gene expression changes when a gene is knocked out or a drug is added."
+  },
+  {
+    "objectID": "about.html#the-name",
+    "href": "about.html#the-name",
+    "title": "About",
+    "section": "The name",
+    "text": "The name\nA held-out set is the data kept away from a model during training, so that the test measures what the model learned and not what it memorised. Writing does the same job for me. A paper feels understood while I am reading it; the test is whether I can explain it afterwards, in plain words, to someone who has not read it. Each post here is one of those tests."
+  },
+  {
+    "objectID": "about.html#what-is-here",
+    "href": "about.html#what-is-here",
+    "title": "About",
+    "section": "What is here",
+    "text": "What is here\nNotes and opinions on machine learning, at different levels of detail.\nWhat I work on. These posts usually go into the details: the maths, the code and the experiments.\nThe rest of AI. I follow the whole field and write down what I think. These posts are usually short: a few paragraphs on a paper, a result or a trend. The topics include protein models, genomic language models, multi-omics, large language models, embodied AI, general deep learning and engineering problems.\nNeither is a rule. Some posts on my own work will be short, and some on other topics will be long."
+  },
+  {
+    "objectID": "about.html#corrections",
+    "href": "about.html#corrections",
+    "title": "About",
+    "section": "Corrections",
+    "text": "Corrections\nThese are learning notes and opinions, so some of them will be wrong. Numbers in a post come from code I ran or from a source I cite. If you find a mistake, please open an issue and I will fix the post."
+  },
+  {
+    "objectID": "about.html#reuse",
+    "href": "about.html#reuse",
+    "title": "About",
+    "section": "Reuse",
+    "text": "Reuse\nText and figures on this blog are licensed under CC BY 4.0, unless a post says otherwise: you may copy, adapt and redistribute them for any purpose, as long as you give credit and link to the post. Code in the posts is released under the MIT License."
+  },
+  {
+    "objectID": "about.html#disclaimer",
+    "href": "about.html#disclaimer",
+    "title": "About",
+    "section": "Disclaimer",
+    "text": "Disclaimer\nThe views on this blog are my own. They do not represent my university, my research group or my collaborators."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "About",
+    "section": "Contact",
+    "text": "Contact\nGitHub: LijiayuDeng"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Held Out",
     "section": "",
-    "text": "Held out: the data a model never sees until the test. Here: notes on machine learning for biology, language models, and whatever else I am learning. About the author\n\n\n\n\n\n\n\n\n\n\nWhy this blog\n\n\n\n\n\n\n\n\n\n\n4 Dec 2026\n\n1 min\n\n\n\n\nNo matching items"
+    "text": "Held out: the data a model never sees until it is tested. Here I test myself the same way: I read a paper or learn a method in machine learning, then explain it in my own words. About the author\n\n\n\n\n\n\n\n\n\n\nWhy this blog\n\n\n\nmeta\n\n\n\n\nWhy I keep public notes instead of private ones, and what kinds of posts to expect.\n\n\n\n\n\n\n4 Dec 2026\n\n1 min\n\n\n\n\nNo matching items"
   }
 ]

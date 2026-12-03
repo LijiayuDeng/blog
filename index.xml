@@ -8,7 +8,7 @@
 <title>Held Out</title>
 <link>https://lijiayudeng.github.io/blog/</link>
 <atom:link href="https://lijiayudeng.github.io/blog/index.xml" rel="self" type="application/rss+xml"/>
-<description>Notes on machine learning for biology, language models, and whatever else I am learning.</description>
+<description>Notes and opinions on machine learning, from detailed write-ups to short takes.</description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Thu, 03 Dec 2026 13:00:00 GMT</lastBuildDate>
 <item>
@@ -22,18 +22,21 @@
 
 
 
-<p>I am starting this blog for one reason: writing forces me to learn. If I cannot explain a paper in plain words, I have not understood it yet.</p>
-<p>What to expect here:</p>
+<p>This post answers one question: why write a public blog when private notes are easier?</p>
+<p>Because private notes let me cheat. In my own notes I can write “the method is basically X” and move on, and nobody asks what “basically” is hiding. A post that someone else might read has to define its terms, say where each number comes from, and admit what I am not sure about. If I cannot write that post, I have not understood the paper yet.</p>
+<p>Posts come in four kinds:</p>
 <ul>
-<li><strong>Reading notes</strong> on papers in machine learning for biology.</li>
-<li><strong>Explainers</strong> on methods I am learning, from language models to embodied AI.</li>
-<li><strong>Small reproductions</strong>: the core result of a paper, rebuilt in a short script.</li>
+<li><strong>Paper notes</strong>: what a paper asks, what it does, and whether the evidence supports the claim.</li>
+<li><strong>Explainers</strong>: one method, built up from the beginning, with the maths and a short piece of code.</li>
+<li><strong>Small reproductions</strong>: the main result of a paper, rebuilt on public data in a script short enough to read.</li>
+<li><strong>Opinions</strong>: a few paragraphs with my view on a paper, a result or a trend.</li>
 </ul>
-<p>New posts arrive through the <a href="../../index.xml">RSS feed</a>.</p>
+<p>Posts about what I work on will usually be the detailed ones, and posts about the rest of AI will usually be opinions. Neither is a rule.</p>
+<p>What I am working on now, and the topics I follow, are on the <a href="../../about.html">About page</a>. New posts arrive through the <a href="../../index.xml">RSS feed</a>.</p>
 
 
 
- ]]></description>
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></section></div> ]]></description>
   <category>meta</category>
   <guid>https://lijiayudeng.github.io/blog/posts/2026-12-04-hello/</guid>
   <pubDate>Thu, 03 Dec 2026 13:00:00 GMT</pubDate>
