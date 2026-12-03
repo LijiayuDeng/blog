@@ -5,14 +5,15 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
-<title>Lijiayu Deng</title>
+<title>Held Out</title>
 <link>https://lijiayudeng.github.io/blog/</link>
 <atom:link href="https://lijiayudeng.github.io/blog/index.xml" rel="self" type="application/rss+xml"/>
-<description>Notes on machine learning for biology, and whatever else I am learning.</description>
+<description>Notes on machine learning for biology, language models, and whatever else I am learning.</description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Thu, 03 Dec 2026 13:00:00 GMT</lastBuildDate>
 <item>
   <title>Why this blog</title>
+  <dc:creator>Lijiayu Deng</dc:creator>
   <link>https://lijiayudeng.github.io/blog/posts/2026-12-04-hello/</link>
   <description><![CDATA[ 
 
