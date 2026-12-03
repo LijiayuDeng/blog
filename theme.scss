@@ -1,64 +1,295 @@
 /*-- scss:defaults --*/
+// Fonts: a serif for reading, a sans for navigation and small labels.
+// Loaded from Google Fonts, the same way the base theme loads its own font.
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" !default;
+$font-family-serif: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", Cambria, Georgia, serif !default;
+$font-family-sans-serif: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-family-monospace: "Cascadia Mono", "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !default;
+$font-family-base: $font-family-serif !default;
+$headings-font-family: $font-family-serif !default;
+$font-size-root: 18px !default;
+$headings-font-weight: 600 !default;
+
+// Colours (light mode). theme-dark.scss replaces these for dark mode.
+$body-bg: #fdfdfb !default;
+$body-color: #23272b !default;
 $link-color: #1f6f8b !default;
-$font-size-root: 17px !default;
-$headings-font-weight: 650 !default;
-$navbar-bg: #ffffff !default;
+$navbar-bg: #fdfdfb !default;
 $navbar-fg: #2b2f33 !default;
 $navbar-hl: #1f6f8b !default;
+$code-color: #3a3f45 !default;
+$code-bg: #f1f0ec !default;
+$code-block-bg: #f6f5f1 !default;
 
 /*-- scss:rules --*/
-body { line-height: 1.7; }
+$rule: 1px solid rgba(128, 128, 128, 0.25);
+$muted: rgba($body-color, 0.68);
+
+/* ---------- Running text ---------- */
+body {
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+main p, main li { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.005em; }
+
+main.content h2 {
+  font-size: 1.55rem;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+main.content h3 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+main.content h4 {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+  margin-top: 1.5rem;
+}
+
 a { text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside prose get a faint underline, so they are findable without colour */
+main.content p a, main.content li a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba($link-color, 0.35);
+}
+main.content p a:hover, main.content li a:hover { text-decoration-color: $link-color; }
 
-.navbar { border-bottom: 1px solid rgba(128, 128, 128, 0.2); }
-.navbar-brand { font-weight: 650; letter-spacing: 0.01em; }
+main.content blockquote {
+  margin: 1.5rem 0;
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  border-left: 2px solid $link-color;
+  color: $body-color;
+  font-style: italic;
+}
+main.content blockquote p:last-child { margin-bottom: 0; }
 
+hr { margin: 2.5rem auto; width: 30%; opacity: 0.35; }
+
+/* ---------- Navigation, footer ---------- */
+.navbar {
+  font-family: $font-family-sans-serif;
+  border-bottom: $rule;
+}
+.navbar-brand {
+  font-family: $font-family-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+}
+.navbar .nav-link { font-size: 0.95rem; }
+.nav-footer {
+  font-family: $font-family-sans-serif;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Table of contents in the margin */
+#TOC, .sidebar nav[role="doc-toc"] {
+  font-family: $font-family-sans-serif;
+  font-size: 0.82rem;
+}
+.sidebar nav[role="doc-toc"] > h2 {
+  font-family: $font-family-sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $muted;
+  border-bottom: 0;
+  margin: 0 0 0.5rem;
+  padding: 0 0 0 0.6rem;
+}
+
+/* ---------- Post title block ---------- */
 .quarto-title-banner {
   background: transparent;
-  padding-top: 3rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  padding-top: 3.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: $rule;
   margin-bottom: 2rem;
 }
-.quarto-title-banner .title { font-size: 2.2rem; }
+.quarto-title-banner .title {
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
 .quarto-title-banner .subtitle { font-size: 1.1rem; opacity: 0.75; }
-
-.quarto-post { padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
-.quarto-post .listing-title { font-weight: 650; }
-.quarto-post .metadata { opacity: 0.7; }
-.quarto-category {
-  border-radius: 999px;
-  padding: 0.1rem 0.6rem;
-}
-
-pre.sourceCode, div.sourceCode { border-radius: 8px; }
-.nav-footer { opacity: 0.7; font-size: 0.85rem; }
-
-/* Post list: narrow date column, wide text column */
-div.quarto-post .metadata { flex: 0 0 6.5em; }
-div.quarto-post .body { flex: 1 1 auto; }
-div.quarto-post .listing-title { font-size: 1.35rem; }
-div.quarto-post .listing-title a:hover { color: $link-color; text-decoration: none; }
-div.quarto-post .listing-categories .listing-category {
-  border-radius: 999px;
-  padding: 0.15rem 0.65rem;
-}
-
-/* Home page: short intro above the post list, no big title block */
-.home-intro {
-  margin: 2.5rem 0 2.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+.quarto-title-banner .description {
+  font-style: italic;
   font-size: 1.1rem;
-  opacity: 0.85;
+  color: $muted;
+  margin-top: 0.75rem;
 }
-.home-intro p { margin-bottom: 0; }
-.home-intro a { white-space: nowrap; margin-left: 0.25rem; }
-.home-intro a::after { content: " \2192"; }
+.quarto-title-banner .description p { margin-bottom: 0; }
+
+/* Tags: small capitals, no boxes */
+.quarto-title .quarto-categories { padding-top: 0.9rem; gap: 1rem; }
+.quarto-title .quarto-categories .quarto-category,
+div.quarto-post .listing-categories .listing-category {
+  font-family: $font-family-sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $muted;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  opacity: 1;
+}
+
+/* Author and date line */
+.quarto-title-meta, .quarto-title-meta-heading, .quarto-title-meta-contents {
+  font-family: $font-family-sans-serif;
+}
+.quarto-title-meta-heading {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: $muted;
+}
+.quarto-title-meta-contents { font-size: 0.92rem; }
 
 /* Pages with a plain title (About): breathing room under the navbar */
 main.content > #title-block-header.quarto-title-block.default {
   margin-top: 2.5rem;
   margin-bottom: 1.5rem;
 }
+
+/* ---------- Home page ---------- */
+/* Short intro above the post list, no big title block */
+.home-intro {
+  margin: 2.75rem 0 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: $rule;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: $muted;
+}
+.home-intro p { margin-bottom: 0; }
+.home-intro em { color: $body-color; }
+.home-intro a {
+  font-family: $font-family-sans-serif;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  margin-left: 0.25rem;
+  text-decoration: none !important;
+}
+.home-intro a::after { content: " \2192"; }
+
+/* Post list: narrow date column, wide text column */
+.quarto-listing-container-default { margin-right: 0; }
+div.quarto-post { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: $rule; }
+div.quarto-post:last-child { border-bottom: 0; }
+div.quarto-post .metadata {
+  flex: 0 0 6.5em;
+  font-family: $font-family-sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: $muted;
+  opacity: 1;
+  padding-top: 0.35rem;
+}
+div.quarto-post .body { flex: 1 1 auto; }
+div.quarto-post .listing-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+}
+div.quarto-post .listing-title a { font-weight: inherit; color: inherit; }
+div.quarto-post .listing-title a:hover { color: $link-color; text-decoration: none; }
+div.quarto-post .listing-description { color: $muted; font-size: 1rem; }
+
+/* ---------- Code ---------- */
+code { font-size: 0.86em; }
+p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+div.sourceCode, pre.sourceCode {
+  border-radius: 6px;
+}
+div.sourceCode {
+  border: $rule;
+  margin: 1.5rem 0;
+}
+pre.sourceCode { padding: 0.9rem 1.1rem; line-height: 1.5; }
+pre > code.sourceCode { font-size: 0.82rem; }
+
+/* ---------- Tables: three horizontal rules, no boxes ---------- */
+main.content table.table, main.content table.caption-top {
+  font-family: $font-family-sans-serif;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  width: auto;
+  min-width: 60%;
+  margin: 0.5rem auto 1.75rem;
+  border-top: 2px solid $body-color;
+  border-bottom: 2px solid $body-color;
+}
+main.content table.table > :not(caption) > * > * {
+  padding: 0.4rem 0.9rem;
+  border-bottom-width: 0;
+  background: transparent;
+  box-shadow: none;
+}
+main.content table.table > thead {
+  border-top: 0;
+  border-bottom: 1px solid $body-color;
+}
+main.content table.table > thead th { font-weight: 600; }
+main.content table.table > tbody { border-top: 0; }
+
+/* ---------- Figure and table captions ---------- */
+figcaption, .figure-caption, .quarto-float-caption, main.content table > caption,
+main.content figure.quarto-float figcaption {
+  font-family: $font-family-sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: $muted;
+  text-align: left;
+}
+.quarto-figure { margin: 2rem 0; }
+.quarto-figure img, figure img { border-radius: 3px; }
+
+/* ---------- Notes ---------- */
+/* Footnotes shown in the margin on wide screens */
+.column-margin, .margin-caption, aside.footnotes {
+  font-family: $font-family-sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: $muted;
+}
+a.footnote-ref, .footnote-ref sup { text-decoration: none !important; }
+a.footnote-ref { padding: 0 0.1em; }
+
+/* Footnotes and references at the end of a post */
+#quarto-appendix, section.footnotes {
+  font-size: 0.88rem;
+  color: $muted;
+}
+#quarto-appendix.default { border-top: $rule; }
+#quarto-appendix h2 {
+  font-family: $font-family-sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 0;
+}
+
+.callout { font-size: 0.95rem; border-radius: 4px; }
+.callout .callout-title-container { font-family: $font-family-sans-serif; }
+
+::selection { background: rgba($link-color, 0.22); }

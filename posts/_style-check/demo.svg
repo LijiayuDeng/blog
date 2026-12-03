@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="sans-serif" font-size="13">
+  <rect width="600" height="300" fill="#ffffff"/>
+  <line x1="60" y1="250" x2="570" y2="250" stroke="#444" stroke-width="1"/>
+  <line x1="60" y1="30" x2="60" y2="250" stroke="#444" stroke-width="1"/>
+  <path d="M60 50 C 140 190, 260 225, 570 235" fill="none" stroke="#1f6f8b" stroke-width="2.5"/>
+  <path d="M60 60 C 160 150, 300 180, 570 190" fill="none" stroke="#b5651d" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="315" y="285" text-anchor="middle" fill="#333">training steps</text>
+  <text x="22" y="140" text-anchor="middle" fill="#333" transform="rotate(-90 22 140)">loss</text>
+  <text x="470" y="225" fill="#1f6f8b">train</text>
+  <text x="470" y="178" fill="#b5651d">held out</text>
+</svg>

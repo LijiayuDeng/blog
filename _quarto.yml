@@ -32,7 +32,11 @@ format:
       dark: [cosmo, theme.scss, theme-dark.scss]
     css: styles.css
     grid:
-      body-width: 720px
+      body-width: 700px
+      sidebar-width: 230px
+      margin-width: 260px
     toc: true
+    toc-depth: 3
     code-copy: true
+    highlight-style: github
     lang: en

@@ -1,0 +1,60 @@
+---
+title: "Style check: every element on one page"
+date: 2000-01-01
+categories: [meta]
+description: "Not published. A page for checking how headings, maths, code, tables, figures and notes look."
+---
+
+A paragraph of body text with a [link to somewhere](https://quarto.org), some
+`inline code`, inline maths $\hat{y} = \bar{y}_{\text{train}}$, and a footnote.[^1]
+The mean baseline predicts the training mean for every test perturbation, and it is
+surprisingly hard to beat on held-out data.
+
+## The idea
+
+Display maths:
+
+$$
+\mathcal{L}(\theta) = \frac{1}{n} \sum_{i=1}^{n} \lVert y_i - f_\theta(x_i) \rVert^2
+$$
+
+A second paragraph so the spacing between blocks is visible. Writing forces me to
+learn: if I cannot explain a paper in plain words, I have not understood it yet.[^2]
+
+### A smaller heading
+
+- First item in a list.
+- Second item, with **bold** and *italic* text.
+
+> A quoted sentence from a paper, set apart from the running text.
+
+## Code
+
+```python
+import numpy as np
+
+def mean_baseline(y_train):
+    """Predict the training mean for every test point."""
+    return y_train.mean(axis=0)
+```
+
+## A table
+
+| Model         | Pearson Δ | MSE   |
+|:--------------|----------:|------:|
+| Mean baseline |     0.412 | 0.087 |
+| Linear        |     0.455 | 0.081 |
+| Deep model    |     0.448 | 0.083 |
+
+: Made-up numbers, only here to show the table style. Higher Pearson Δ is better; lower MSE is better. {#tbl-demo}
+
+## A figure
+
+![A made-up curve. The x-axis is training steps, the y-axis is loss; lower is better.](demo.svg){#fig-demo}
+
+::: {.callout-note}
+Use this for a caveat or a definition the reader needs.
+:::
+
+[^1]: Source: authors, title, year, link. This note should sit in the margin on a wide screen.
+[^2]: A second note, to check the spacing between two of them.
