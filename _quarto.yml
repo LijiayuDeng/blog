@@ -1,0 +1,31 @@
+project:
+  type: website
+  render:
+    - "*.qmd"
+
+website:
+  title: "Lijiayu Deng"
+  description: "Notes on machine learning for biology, and whatever else I am learning."
+  site-url: "https://lijiayudeng.github.io/blog"
+  navbar:
+    right:
+      - about.qmd
+      - icon: github
+        href: https://github.com/LijiayuDeng
+      - icon: rss
+        href: index.xml
+      # Uncomment after you register a tipping account:
+      # - text: "Support"
+      #   href: https://ko-fi.com/YOUR_NAME
+  page-footer:
+    center: "Written with [Quarto](https://quarto.org)."
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [darkly, theme.scss, theme-dark.scss]
+    css: styles.css
+    toc: true
+    code-copy: true
+    lang: en

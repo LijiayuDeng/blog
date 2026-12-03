@@ -1,0 +1,49 @@
+# 怎么用这个博客
+
+写文章：把 `posts/_template` 复制成 `posts/YYYY-MM-DD-short-name`，改 `index.qmd`，写完删掉 `draft: true`。
+
+本地预览（改动会自动刷新）：
+
+    quarto preview
+
+发布到 GitHub Pages（先在 GitHub 上建好仓库并推送过一次）：
+
+    quarto publish gh-pages
+
+全站设置在 `_quarto.yml`：标题、导航栏、打赏链接（已写好，注释着）。
+
+## 在文章里运行 Python
+
+代码块写成 ```` ```{python} ````（带花括号）就会在渲染时执行，输出和图自动进文章；
+写成 ```` ```python ````（不带花括号）只展示、不执行。
+
+执行用的是本文件夹里的虚拟环境 `.venv`，由 `_environment.local` 指给 Quarto，不用手动激活。
+
+给这个环境装新的包：
+
+    .venv\Scripts\python.exe -m pip install 包名
+
+`requirements.txt` 记录了当前装的版本。`.venv` 和 `_environment.local` 不进 git；
+换电脑或移动文件夹后，重建环境并把 `_environment.local` 里的路径改成新位置：
+
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+执行结果缓存在 `_freeze/`（要进 git），所以没改过的文章不会重跑。
+
+## 外观
+
+- `theme.scss`：颜色、字号、文章列表的排版（浅色和深色共用）。
+- `theme-dark.scss`：只放深色模式的颜色。
+- 这两个文件里的变量要带 `!default`，否则深色模式的颜色不会生效。
+- 导航栏名字旁边的小开关用来切换浅色和深色。
+
+注意：直接双击 `_site/index.html` 打开，有时样式加载不出来，页面会像没排版的纯文字。
+要看真实效果请用 `quarto preview`。
+
+## 待改的占位内容
+
+- `about.qmd`：关于页只有两句占位介绍，换成你自己的。
+- `posts/2026-12-04-hello/index.qmd`：起步文章是代写的，用自己的话改一遍。
+
+改完运行 `quarto publish gh-pages` 更新线上版本。

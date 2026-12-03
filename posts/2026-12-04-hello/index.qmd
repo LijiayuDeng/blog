@@ -1,0 +1,17 @@
+---
+title: "Why this blog"
+date: 2026-12-04
+categories: [meta]
+---
+
+
+I am starting this blog for one reason: writing forces me to learn. If I cannot
+explain a paper in plain words, I have not understood it yet.
+
+What to expect here:
+
+- **Reading notes** on papers in machine learning for biology.
+- **Explainers** on methods I am learning, from language models to embodied AI.
+- **Small reproductions**: the core result of a paper, rebuilt in a short script.
+
+New posts arrive through the [RSS feed](../../index.xml).

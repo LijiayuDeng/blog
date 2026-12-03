@@ -1,0 +1,15 @@
+---
+title: "Lijiayu Deng"
+subtitle: "Notes on machine learning for biology, and whatever else I am learning."
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  fields: [date, title, categories, description, reading-time]
+  date-format: "D MMM YYYY"
+  categories: true
+  sort-ui: false
+  filter-ui: false
+  feed: true
+title-block-banner: true
+---
