@@ -3,9 +3,8 @@ title: "About"
 toc: false
 ---
 
-
-I write here to make myself learn something new regularly, and to explain it
-clearly enough that someone else can follow.
+I am Lijiayu Deng. I write here to make myself learn something new regularly,
+and to explain it clearly enough that someone else can follow.
 
 Topics: machine learning for biology, large language models, embodied AI,
 general machine learning and computer vision.

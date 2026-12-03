@@ -1,15 +1,20 @@
 ---
-title: "Lijiayu Deng"
-subtitle: "Notes on machine learning for biology, and whatever else I am learning."
+pagetitle: "Held Out"
+toc: false
 listing:
   contents: posts
   sort: "date desc"
   type: default
-  fields: [date, title, categories, description, reading-time]
+  fields: [date, title, description, reading-time]
   date-format: "D MMM YYYY"
-  categories: true
+  categories: false
   sort-ui: false
   filter-ui: false
   feed: true
-title-block-banner: true
 ---
+
+::: {.home-intro}
+*Held out*: the data a model never sees until the test.
+Here: notes on machine learning for biology, language models, and whatever else I am learning.
+[About the author](about.qmd)
+:::

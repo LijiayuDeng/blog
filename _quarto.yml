@@ -4,21 +4,26 @@ project:
     - "*.qmd"
 
 website:
-  title: "Lijiayu Deng"
-  description: "Notes on machine learning for biology, and whatever else I am learning."
+  title: "Held Out"
+  description: "Notes on machine learning for biology, language models, and whatever else I am learning."
   site-url: "https://lijiayudeng.github.io/blog"
+  favicon: favicon.svg
   navbar:
     right:
+      - text: "Posts"
+        href: index.qmd
       - about.qmd
       - icon: github
         href: https://github.com/LijiayuDeng
+        aria-label: GitHub
       - icon: rss
         href: index.xml
+        aria-label: RSS feed
       # Uncomment after you register a tipping account:
       # - text: "Support"
       #   href: https://ko-fi.com/YOUR_NAME
   page-footer:
-    center: "Written with [Quarto](https://quarto.org)."
+    center: "Held Out · written with [Quarto](https://quarto.org)"
 
 format:
   html:
@@ -26,6 +31,8 @@ format:
       light: [cosmo, theme.scss]
       dark: [cosmo, theme.scss, theme-dark.scss]
     css: styles.css
+    grid:
+      body-width: 720px
     toc: true
     code-copy: true
     lang: en

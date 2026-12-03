@@ -44,3 +44,21 @@ div.quarto-post .listing-categories .listing-category {
   border-radius: 999px;
   padding: 0.15rem 0.65rem;
 }
+
+/* Home page: short intro above the post list, no big title block */
+.home-intro {
+  margin: 2.5rem 0 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+.home-intro p { margin-bottom: 0; }
+.home-intro a { white-space: nowrap; margin-left: 0.25rem; }
+.home-intro a::after { content: " \2192"; }
+
+/* Pages with a plain title (About): breathing room under the navbar */
+main.content > #title-block-header.quarto-title-block.default {
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+}

@@ -4,5 +4,8 @@
 # (see https://quarto.org/docs/projects/code-execution.html#freeze)
 freeze: true
 
-# Enable banner style title blocks
+# Byline shown under each post title
+author: "Lijiayu Deng"
+
+# Title, date and tags sit in a plain block above the text
 title-block-banner: true
