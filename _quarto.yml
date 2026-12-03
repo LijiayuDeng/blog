@@ -5,7 +5,7 @@ project:
 
 website:
   title: "Held Out"
-  description: "Detailed notes on the machine learning I work on, and short takes on the rest of AI."
+  description: "Notes and opinions on machine learning, from detailed write-ups to short takes."
   site-url: "https://lijiayudeng.github.io/blog"
   favicon: favicon.svg
   navbar:
@@ -23,7 +23,7 @@ website:
       # - text: "Support"
       #   href: https://ko-fi.com/YOUR_NAME
   page-footer:
-    center: "Held Out · written with [Quarto](https://quarto.org)"
+    center: "Views are my own and do not represent my university or research group.<br>Held Out · written with [Quarto](https://quarto.org)"
 
 format:
   html:

@@ -17,22 +17,29 @@ is one of those tests.
 
 ## What is here
 
-Two kinds of posts, at two levels of detail.
+Notes and opinions on machine learning, at different levels of detail.
 
-**Long posts on what I am working on.** These go into the details: the maths, the
-code and the experiments.
+**What I work on.** These posts usually go into the details: the maths, the code and
+the experiments.
 
-**Short posts on the rest of AI.** I follow the whole field and write down what I
-think: a few paragraphs on a paper, a result or a trend, without the same depth.
-The topics include protein models, genomic language models, multi-omics, large
-language models, embodied AI, general deep learning and engineering problems.
+**The rest of AI.** I follow the whole field and write down what I think. These posts
+are usually short: a few paragraphs on a paper, a result or a trend. The topics
+include protein models, genomic language models, multi-omics, large language models,
+embodied AI, general deep learning and engineering problems.
+
+Neither is a rule. Some posts on my own work will be short, and some on other topics
+will be long.
 
 ## Corrections
 
-These are learning notes, so some of them will be wrong, and the short posts are
-opinions on work outside my own. Numbers in a post come from code I ran or from a
+These are learning notes and opinions, so some of them will be wrong. Numbers in a post come from code I ran or from a
 source I cite. If you find a mistake, please
 [open an issue](https://github.com/LijiayuDeng/blog/issues) and I will fix the post.
+
+## Disclaimer
+
+The views on this blog are my own. They do not represent my university, my research
+group or my collaborators.
 
 ## Contact
 

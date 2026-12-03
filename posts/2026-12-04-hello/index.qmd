@@ -13,8 +13,7 @@ someone else might read has to define its terms, say where each number comes fro
 and admit what I am not sure about. If I cannot write that post, I have not
 understood the paper yet.
 
-The detailed posts will be about whatever I am working on myself. They come in three
-kinds:
+Posts come in four kinds:
 
 - **Paper notes**: what a paper asks, what it does, and whether the evidence supports
   the claim.
@@ -22,10 +21,10 @@ kinds:
   piece of code.
 - **Small reproductions**: the main result of a paper, rebuilt on public data in a
   script short enough to read.
+- **Short takes**: a few paragraphs with my view on a paper, a result or a trend.
 
-I also follow the rest of AI, outside my own work. On those topics I will write
-**short takes**: a few paragraphs with my view on a paper or a trend, without the
-same level of detail.
+Posts about what I work on will usually be the detailed ones, and posts about the
+rest of AI will usually be short takes. Neither is a rule.
 
 What I am working on now, and the topics I follow, are on the
 [About page](../../about.qmd). New posts arrive through the
