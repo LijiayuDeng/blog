@@ -19,3 +19,8 @@ citation-location: margin
 
 # Table of contents on the left, so the right margin is free for notes
 toc-location: left
+
+# "How to cite this post" block (with BibTeX) at the end of each post, plus
+# metadata that reference managers such as Zotero can read
+citation: true
+google-scholar: true

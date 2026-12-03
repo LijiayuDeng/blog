@@ -1,18 +1,21 @@
 ---
 title: "Post title"
 date: 2026-01-01
+# date-modified: 2026-01-15   # add this line when you correct a post after publishing
 # Two tags: one field, then one type. Use only the words below.
 #   field: single-cell, protein, genomics, llm, embodied-ai, deep-learning, engineering
 #          (pick by the data the model works on, not by the method)
 #   type:  paper-notes, explainer, reproduction, opinion
 categories: [single-cell, paper-notes]
 description: "One sentence shown in the post list."
+bibliography: references.bib
 draft: true
 ---
 
 <!--
 How to use: copy this folder to posts/YYYY-MM-DD-short-name/, edit, and remove
 `draft: true` when the post is ready. Folders starting with "_" are never published.
+A draft only shows up in `quarto preview --profile preview`.
 -->
 
 ## The question
@@ -21,11 +24,19 @@ What does the paper ask, in one or two sentences?
 
 ## The idea
 
-Inline maths: $\hat{y} = \bar{y}_{\text{train}}$. Display maths:
+Inline maths: $\hat{y} = \bar{y}_{\text{train}}$. A numbered equation:
 
 $$
 \mathcal{L}(\theta) = \frac{1}{n} \sum_{i=1}^{n} \lVert y_i - f_\theta(x_i) \rVert^2
-$$
+$$ {#eq-loss}
+
+Refer to it as @eq-loss.
+
+## Citing a paper
+
+Add the paper's BibTeX entry to `references.bib` in this folder, then cite it by its
+key: the Transformer [@vaswani2017attention], or @vaswani2017attention showed that.
+The reference appears in the margin.
 
 ## Code
 
@@ -40,7 +51,10 @@ def mean_baseline(y_train):
 
 Put the image file in this folder, then:
 
-`![What the figure shows, and how to read it.](figure.png)`
+`![What the figure shows, and how to read it.](figure.png){#fig-name fig-alt="What is in the picture, for readers who cannot see it."}`
+
+Refer to it in the text as `@fig-name`. A table gets a label the same way, with
+`{#tbl-name}` after its caption, and is referred to as `@tbl-name`.
 
 ## A note box
 
@@ -52,4 +66,4 @@ Use this for a caveat or a definition the reader needs.
 
 A claim with a footnote.[^1]
 
-[^1]: Source: authors, title, year, link.
+[^1]: A side remark that would interrupt the main text.

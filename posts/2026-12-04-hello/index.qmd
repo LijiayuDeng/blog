@@ -3,6 +3,9 @@ title: "Why this blog"
 date: 2026-12-04
 categories: [meta]
 description: "Why I keep public notes instead of private ones, and what kinds of posts to expect."
+# A post about the blog itself needs no "how to cite" block
+citation: false
+google-scholar: false
 ---
 
 This post answers one question: why write a public blog when private notes are easier?

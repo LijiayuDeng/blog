@@ -3,6 +3,7 @@ title: "Style check: every element on one page"
 date: 2000-01-01
 categories: [meta]
 description: "Not published. A page for checking how headings, maths, code, tables, figures and notes look."
+bibliography: references.bib
 ---
 
 A paragraph of body text with a [link to somewhere](https://quarto.org), some
@@ -16,7 +17,10 @@ Display maths:
 
 $$
 \mathcal{L}(\theta) = \frac{1}{n} \sum_{i=1}^{n} \lVert y_i - f_\theta(x_i) \rVert^2
-$$
+$$ {#eq-loss}
+
+A citation in the text [@vaswani2017attention], and cross-references: @eq-loss,
+@tbl-demo and @fig-demo.
 
 A second paragraph so the spacing between blocks is visible. Writing forces me to
 learn: if I cannot explain a paper in plain words, I have not understood it yet.[^2]
