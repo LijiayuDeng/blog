@@ -134,7 +134,7 @@ hr { margin: 2.5rem auto; width: 30%; opacity: 0.35; }
 .quarto-title-banner .description p { margin-bottom: 0; }
 
 /* Tags: small capitals, no boxes */
-.quarto-title .quarto-categories { padding-top: 0.9rem; gap: 1rem; }
+.quarto-title .quarto-categories { padding-top: 0.9rem; }
 .quarto-title .quarto-categories .quarto-category,
 div.quarto-post .listing-categories .listing-category {
   font-family: $font-family-sans-serif;
@@ -147,6 +147,20 @@ div.quarto-post .listing-categories .listing-category {
   border-radius: 0;
   padding: 0;
   opacity: 1;
+}
+
+/* Two tags sit side by side with a dot between them; a tag is a link to the filtered list */
+.quarto-title .quarto-categories, div.quarto-post .listing-categories { gap: 0; }
+div.quarto-post .listing-categories { margin: 0.1rem 0 0.45rem; }
+div.quarto-post .listing-categories .listing-category { margin-right: 0; cursor: pointer; }
+.quarto-title .quarto-categories .quarto-category a { color: inherit; text-decoration: none; }
+.quarto-title .quarto-categories .quarto-category:hover a,
+div.quarto-post .listing-categories .listing-category:hover { color: $link-color; }
+.quarto-title .quarto-categories .quarto-category + .quarto-category::before,
+div.quarto-post .listing-categories .listing-category + .listing-category::before {
+  content: "\b7";
+  margin: 0 0.5em;
+  color: $muted;
 }
 
 /* Author and date line */

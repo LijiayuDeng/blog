@@ -1,7 +1,11 @@
 ---
 title: "Post title"
 date: 2026-01-01
-categories: [paper-notes]
+# Two tags: one field, then one type. Use only the words below.
+#   field: single-cell, protein, genomics, llm, embodied-ai, deep-learning, engineering
+#          (pick by the data the model works on, not by the method)
+#   type:  paper-notes, explainer, reproduction, opinion
+categories: [single-cell, paper-notes]
 description: "One sentence shown in the post list."
 draft: true
 ---

@@ -21,10 +21,10 @@ Posts come in four kinds:
   piece of code.
 - **Small reproductions**: the main result of a paper, rebuilt on public data in a
   script short enough to read.
-- **Short takes**: a few paragraphs with my view on a paper, a result or a trend.
+- **Opinions**: a few paragraphs with my view on a paper, a result or a trend.
 
 Posts about what I work on will usually be the detailed ones, and posts about the
-rest of AI will usually be short takes. Neither is a rule.
+rest of AI will usually be opinions. Neither is a rule.
 
 What I am working on now, and the topics I follow, are on the
 [About page](../../about.qmd). New posts arrive through the

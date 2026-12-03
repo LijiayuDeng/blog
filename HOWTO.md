@@ -2,6 +2,22 @@
 
 写文章：把 `posts/_template` 复制成 `posts/YYYY-MM-DD-short-name`，改 `index.qmd`，写完删掉 `draft: true`。
 
+每篇文章在开头的 `categories` 里打两个标签，先领域、后类型，只用下面这些词：
+
+| 领域（看模型处理的是什么数据） | 类型（看文章背后做了多少工作） |
+|---|---|
+| `single-cell` 细胞表达数据 | `paper-notes` 精读一篇论文 |
+| `protein` 蛋白序列和结构 | `explainer` 把一个方法或做法讲清楚 |
+| `genomics` DNA/RNA 序列 | `reproduction` 自己跑了代码 |
+| `llm` 自然语言、agent | `opinion` 看法，几段话 |
+| `embodied-ai` 机器人和物理世界 | |
+| `deep-learning` 通用方法，含 computer vision | |
+| `engineering` 工具和基础设施 | |
+
+例：single-cell foundation model 打 `single-cell`，DNA language model 打 `genomics`，都不打 `llm`。
+multi-omics 按数据归 `single-cell` 或 `genomics`。讲博客本身的文章只打 `meta`。
+在首页点任意一个标签，列表就只显示带这个标签的文章。
+
 本地预览（改动会自动刷新）：
 
     quarto preview
