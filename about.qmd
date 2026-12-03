@@ -36,6 +36,14 @@ These are learning notes and opinions, so some of them will be wrong. Numbers in
 source I cite. If you find a mistake, please
 [open an issue](https://github.com/LijiayuDeng/blog/issues) and I will fix the post.
 
+## Reuse
+
+Text and figures on this blog are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless a post says
+otherwise: you may copy, adapt and redistribute them for any purpose, as long as you
+give credit and link to the post. Code in the posts is released under the
+[MIT License](https://github.com/LijiayuDeng/blog/blob/main/LICENSE).
+
 ## Disclaimer
 
 The views on this blog are my own. They do not represent my university, my research
