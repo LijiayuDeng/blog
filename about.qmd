@@ -3,9 +3,9 @@ title: "About"
 toc: false
 ---
 
-I am Lijiayu Deng. I work on machine learning for single-cell biology, mostly
-perturbation modelling: predicting how a cell's gene expression changes when a gene
-is knocked out or a drug is added.
+I am Lijiayu Deng. At the moment I work on machine learning for single-cell biology,
+mostly perturbation modelling: predicting how a cell's gene expression changes when a
+gene is knocked out or a drug is added.
 
 ## The name
 
@@ -19,21 +19,18 @@ is one of those tests.
 
 Two kinds of posts, at two levels of detail.
 
-**Long posts on my own field.** Machine learning for single-cell biology: perturbation
-prediction, single-cell models, and how these models are evaluated. These go into the
-details: the maths, the code and the experiments.
+**Long posts on what I am working on.** These go into the details: the maths, the
+code and the experiments.
 
 **Short posts on the rest of AI.** I follow the whole field and write down what I
 think: a few paragraphs on a paper, a result or a trend, without the same depth.
-
-- *Close to my field*: protein models, genomic language models, multi-omics.
-- *Further away*: large language models, embodied AI, general deep learning, and
-  engineering problems.
+The topics include protein models, genomic language models, multi-omics, large
+language models, embodied AI, general deep learning and engineering problems.
 
 ## Corrections
 
 These are learning notes, so some of them will be wrong, and the short posts are
-opinions from outside those fields. Numbers in a post come from code I ran or from a
+opinions on work outside my own. Numbers in a post come from code I ran or from a
 source I cite. If you find a mistake, please
 [open an issue](https://github.com/LijiayuDeng/blog/issues) and I will fix the post.
 

@@ -13,8 +13,8 @@ someone else might read has to define its terms, say where each number comes fro
 and admit what I am not sure about. If I cannot write that post, I have not
 understood the paper yet.
 
-The detailed posts will be about my own field, machine learning for single-cell
-biology. They come in three kinds:
+The detailed posts will be about whatever I am working on myself. They come in three
+kinds:
 
 - **Paper notes**: what a paper asks, what it does, and whether the evidence supports
   the claim.
@@ -23,9 +23,10 @@ biology. They come in three kinds:
 - **Small reproductions**: the main result of a paper, rebuilt on public data in a
   script short enough to read.
 
-I also follow the rest of AI, from protein and genomic language models to large
-language models and embodied AI. On those I will write **short takes**: a few
-paragraphs with my view on a paper or a trend, without the same level of detail.
+I also follow the rest of AI, outside my own work. On those topics I will write
+**short takes**: a few paragraphs with my view on a paper or a trend, without the
+same level of detail.
 
-The full list of topics is on the [About page](../../about.qmd). New posts arrive
-through the [RSS feed](../../index.xml).
+What I am working on now, and the topics I follow, are on the
+[About page](../../about.qmd). New posts arrive through the
+[RSS feed](../../index.xml).

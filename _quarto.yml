@@ -5,7 +5,7 @@ project:
 
 website:
   title: "Held Out"
-  description: "Detailed notes on machine learning for single-cell biology, and short takes on the rest of AI."
+  description: "Detailed notes on the machine learning I work on, and short takes on the rest of AI."
   site-url: "https://lijiayudeng.github.io/blog"
   favicon: favicon.svg
   navbar:
