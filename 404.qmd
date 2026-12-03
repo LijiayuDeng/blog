@@ -1,0 +1,8 @@
+---
+title: "Page not found"
+toc: false
+---
+
+There is no page at this address. It may have moved, or the link may be wrong.
+
+[Go to the list of posts](index.qmd)

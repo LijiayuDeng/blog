@@ -8,6 +8,12 @@ website:
   description: "Notes and opinions on machine learning, from detailed write-ups to short takes."
   site-url: "https://lijiayudeng.github.io/blog"
   favicon: favicon.svg
+  # Title and description cards when a link is pasted into chat apps or social media
+  open-graph: true
+  twitter-card: true
+  # "Report an issue" and "View source" links on every page
+  repo-url: https://github.com/LijiayuDeng/blog
+  repo-actions: [issue, source]
   navbar:
     right:
       - text: "Posts"
@@ -39,4 +45,6 @@ format:
     toc-depth: 3
     code-copy: true
     highlight-style: github
+    # Click a figure to see it at full size
+    lightbox: true
     lang: en
