@@ -1,7 +1,21 @@
 /*-- scss:defaults --*/
+// Dark mode changes colours only. Fonts, sizes and spacing come from the
+// same base theme as light mode, so nothing moves when you switch.
+$body-bg: #1b1e22 !default;
+$body-color: #dcdcdc !default;
 $link-color: #6ec1dc !default;
 $navbar-bg: #1b1e22 !default;
 $navbar-fg: #e6e6e6 !default;
 $navbar-hl: #6ec1dc !default;
-$body-bg: #1b1e22 !default;
-$body-color: #dcdcdc !default;
+$border-color: #3a3f45 !default;
+$code-color: #e3a8c8 !default;
+$code-bg: #262a30 !default;
+$code-block-bg: #23272c !default;
+$input-bg: #23272c !default;
+$input-color: #dcdcdc !default;
+$card-bg: #23272c !default;
+$dropdown-bg: #23272c !default;
+$dropdown-color: #dcdcdc !default;
+$dropdown-link-color: #dcdcdc !default;
+$table-color: #dcdcdc !default;
+$headings-color: #f0f0f0 !default;
