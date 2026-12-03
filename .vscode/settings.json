@@ -1,0 +1,24 @@
+{
+  // Code in posts runs with the blog's own environment, not the system Python.
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+
+  // Long lines in a post wrap at the window edge instead of running off screen.
+  "[quarto]": {
+    "editor.wordWrap": "on"
+  },
+
+  // Generated folders are hidden from the file list and left out of searches.
+  "files.exclude": {
+    "_site": true,
+    ".quarto": true,
+    ".venv": true
+  },
+  "search.exclude": {
+    "_site": true,
+    ".quarto": true,
+    ".venv": true,
+    "_freeze": true,
+    "_data": true,
+    "_papers": true
+  }
+}

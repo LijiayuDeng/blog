@@ -6,6 +6,10 @@
 草稿只在下面这条带 `--profile preview` 的预览命令里才显示（页面顶上有一条 Draft 标记）；
 用不带这个参数的 `quarto preview` 看草稿，会看到一张白页。
 
+用 VS Code 写：打开整个 `blog` 文件夹（不要只打开单个文件），装 Quarto 扩展。在 qmd 文件里右键选
+"Edit in Visual Mode" 可以像 Word 那样写。扩展自带的 Preview 按钮不带 `--profile preview`，
+用它看草稿是白页；看草稿用上面那条命令。
+
 每篇文章在开头的 `categories` 里打两个标签，先领域、后类型，只用下面这些词：
 
 | 领域（看模型处理的是什么数据） | 类型（看文章背后做了多少工作） |
