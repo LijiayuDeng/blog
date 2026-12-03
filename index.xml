@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Lijiayu Deng</title>
+<link>https://lijiayudeng.github.io/blog/</link>
+<atom:link href="https://lijiayudeng.github.io/blog/index.xml" rel="self" type="application/rss+xml"/>
+<description>Notes on machine learning for biology, and whatever else I am learning.</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Thu, 03 Dec 2026 13:00:00 GMT</lastBuildDate>
+<item>
+  <title>Why this blog</title>
+  <link>https://lijiayudeng.github.io/blog/posts/2026-12-04-hello/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>I am starting this blog for one reason: writing forces me to learn. If I cannot explain a paper in plain words, I have not understood it yet.</p>
+<p>What to expect here:</p>
+<ul>
+<li><strong>Reading notes</strong> on papers in machine learning for biology.</li>
+<li><strong>Explainers</strong> on methods I am learning, from language models to embodied AI.</li>
+<li><strong>Small reproductions</strong>: the core result of a paper, rebuilt in a short script.</li>
+</ul>
+<p>New posts arrive through the <a href="../../index.xml">RSS feed</a>.</p>
+
+
+
+ ]]></description>
+  <category>meta</category>
+  <guid>https://lijiayudeng.github.io/blog/posts/2026-12-04-hello/</guid>
+  <pubDate>Thu, 03 Dec 2026 13:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>
