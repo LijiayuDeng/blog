@@ -3,10 +3,32 @@ title: "About"
 toc: false
 ---
 
-I am Lijiayu Deng. I write here to make myself learn something new regularly,
-and to explain it clearly enough that someone else can follow.
+I am Lijiayu Deng. I work on machine learning for single-cell biology, mostly
+perturbation modelling: predicting how a cell's gene expression changes when a gene
+is knocked out or a drug is added.
 
-Topics: machine learning for biology, large language models, embodied AI,
-general machine learning and computer vision.
+## The name
 
-- GitHub: [LijiayuDeng](https://github.com/LijiayuDeng)
+A held-out set is the data kept away from a model during training, so that the test
+measures what the model learned and not what it memorised. Writing does the same job
+for me. A paper feels understood while I am reading it; the test is whether I can
+explain it afterwards, in plain words, to someone who has not read it. Each post here
+is one of those tests.
+
+## What is here
+
+- **Machine learning for biology**: single-cell models, perturbation prediction, and
+  how these models are evaluated.
+- **Language models**: how they work and how they are trained.
+- **Embodied AI, computer vision and general machine learning**, when I am learning
+  something there.
+
+## Corrections
+
+These are learning notes, so some of them will be wrong. Numbers in a post come from
+code I ran or from a source I cite. If you find a mistake, please
+[open an issue](https://github.com/LijiayuDeng/blog/issues) and I will fix the post.
+
+## Contact
+
+GitHub: [LijiayuDeng](https://github.com/LijiayuDeng)

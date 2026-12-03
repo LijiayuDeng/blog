@@ -2,16 +2,25 @@
 title: "Why this blog"
 date: 2026-12-04
 categories: [meta]
+description: "Why I keep public notes instead of private ones, and what kinds of posts to expect."
 ---
 
+This post answers one question: why write a public blog when private notes are easier?
 
-I am starting this blog for one reason: writing forces me to learn. If I cannot
-explain a paper in plain words, I have not understood it yet.
+Because private notes let me cheat. In my own notes I can write "the method is
+basically X" and move on, and nobody asks what "basically" is hiding. A post that
+someone else might read has to define its terms, say where each number comes from,
+and admit what I am not sure about. If I cannot write that post, I have not
+understood the paper yet.
 
-What to expect here:
+Posts will be one of three kinds:
 
-- **Reading notes** on papers in machine learning for biology.
-- **Explainers** on methods I am learning, from language models to embodied AI.
-- **Small reproductions**: the core result of a paper, rebuilt in a short script.
+- **Paper notes**: what a paper asks, what it does, and whether the evidence supports
+  the claim.
+- **Explainers**: one method, built up from the beginning, with the maths and a short
+  piece of code.
+- **Small reproductions**: the main result of a paper, rebuilt on public data in a
+  script short enough to read.
 
-New posts arrive through the [RSS feed](../../index.xml).
+The topics are listed on the [About page](../../about.qmd). New posts arrive through
+the [RSS feed](../../index.xml).

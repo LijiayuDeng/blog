@@ -14,7 +14,8 @@ listing:
 ---
 
 ::: {.home-intro}
-*Held out*: the data a model never sees until the test.
-Here: notes on machine learning for biology, language models, and whatever else I am learning.
+*Held out*: the data a model never sees until it is tested.
+Here I test myself the same way: I read a paper or learn a method in machine learning,
+then explain it in my own words.
 [About the author](about.qmd)
 :::
