@@ -1,0 +1,6 @@
+# Extra settings used only by `quarto preview --profile preview`.
+# Posts marked `draft: true` are shown in the local preview. Without this profile
+# (plain `quarto preview`, `quarto render`, `quarto publish`) a draft is an empty page
+# and is left out of the post list, the feed and the search.
+website:
+  draft-mode: visible

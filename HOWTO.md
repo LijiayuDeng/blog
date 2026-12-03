@@ -2,6 +2,10 @@
 
 写文章：把 `posts/_template` 复制成 `posts/YYYY-MM-DD-short-name`，改 `index.qmd`，写完删掉 `draft: true`。
 
+带 `draft: true` 的文章是草稿：发布时它是一张空白页，也不进首页列表、RSS 和搜索，所以没写完的文章不会被误发。
+草稿只在下面这条带 `--profile preview` 的预览命令里才显示（页面顶上有一条 Draft 标记）；
+用不带这个参数的 `quarto preview` 看草稿，会看到一张白页。
+
 每篇文章在开头的 `categories` 里打两个标签，先领域、后类型，只用下面这些词：
 
 | 领域（看模型处理的是什么数据） | 类型（看文章背后做了多少工作） |
@@ -20,11 +24,22 @@ multi-omics 按数据归 `single-cell` 或 `genomics`。讲博客本身的文章
 
 本地预览（改动会自动刷新）：
 
-    quarto preview
+    quarto preview --profile preview
 
-发布到 GitHub Pages（先在 GitHub 上建好仓库并推送过一次）：
+发布到 GitHub Pages：
 
-    quarto publish gh-pages
+    quarto publish gh-pages --no-prompt --no-browser
+
+## 引用论文、给图表和公式编号
+
+- 引用论文：把论文的 BibTeX 条目贴进文章文件夹里的 `references.bib`，正文里写 `[@条目的key]`
+  或 `@条目的key`。宽屏上参考文献显示在页边。文章开头要有 `bibliography: references.bib`（模板里已有）。
+- 图：`![说明文字](figure.png){#fig-名字 fig-alt="给看不到图的读者的描述"}`，正文里写 `@fig-名字`，
+  会变成 "Figure 1" 并带链接。点图可以放大。
+- 表：在表的说明文字后面加 `{#tbl-名字}`，正文里写 `@tbl-名字`。
+- 公式：在 `$$ ... $$` 后面加 `{#eq-名字}`，正文里写 `@eq-名字`。
+- 每篇文章末尾自动有一个 Citation 小节，给出引用这篇文章用的 BibTeX。不想要的文章在开头写 `citation: false`。
+- 文章发布后做了更正，在开头加 `date-modified: 日期`，标题下面会显示修改日期。
 
 全站设置在 `_quarto.yml`：标题、导航栏、打赏链接（已写好，注释着）。
 
@@ -65,7 +80,10 @@ multi-omics 按数据归 `single-cell` 或 `genomics`。讲博客本身的文章
 
 ## 待改的占位内容
 
-- `about.qmd`：关于页只有两句占位介绍，换成你自己的。
-- `posts/2026-12-04-hello/index.qmd`：起步文章是代写的，用自己的话改一遍。
+下面三处的文字是代写的，用的是你的第一人称，要你用自己的话改一遍：
 
-改完运行 `quarto publish gh-pages` 更新线上版本。
+- `index.qmd`：首页介绍。
+- `about.qmd`：About 页。
+- `posts/2026-12-04-hello/index.qmd`：起步文章。
+
+改完运行 `quarto publish gh-pages --no-prompt --no-browser` 更新线上版本。
