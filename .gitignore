@@ -5,3 +5,6 @@
 
 **/*.quarto_ipynb
 /_*.local
+/AGENTS.md
+/CLAUDE.md
+/.claude/
