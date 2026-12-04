@@ -8,7 +8,10 @@ website:
   description: "Notes and opinions on machine learning, from detailed write-ups to short takes."
   site-url: "https://lijiayudeng.github.io/blog"
   favicon: favicon.svg
-  # Title and description cards when a link is pasted into chat apps or social media
+  # Title, description and picture cards when a link is pasted into chat apps or
+  # social media. social-card.png is the picture for pages that have none of their own.
+  image: social-card.png
+  image-alt: "Held Out: four dots in a square, one of them hollow"
   open-graph: true
   twitter-card: true
   # "Report an issue" and "View source" links on every page
@@ -48,3 +51,5 @@ format:
     # Click a figure to see it at full size
     lightbox: true
     lang: en
+    # Tells search engines the one official address of each page
+    canonical-url: true

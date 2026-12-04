@@ -1,5 +1,9 @@
 ---
 pagetitle: "Held Out"
+# Shown by search engines under the site name; not displayed on the page
+description-meta: "Notes and opinions on machine learning, from detailed write-ups to short takes."
+open-graph:
+  description: "Notes and opinions on machine learning, from detailed write-ups to short takes."
 toc: false
 listing:
   contents: posts
