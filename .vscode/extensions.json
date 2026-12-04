@@ -2,6 +2,7 @@
   "recommendations": [
     "quarto.quarto",
     "ms-python.python",
-    "ms-toolsai.jupyter"
+    "ms-toolsai.jupyter",
+    "streetsidesoftware.code-spell-checker"
   ]
 }

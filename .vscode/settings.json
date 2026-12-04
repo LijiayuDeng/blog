@@ -7,6 +7,24 @@
     "editor.wordWrap": "on"
   },
 
+  // Spell checking covers posts (.qmd). Field terms that are spelled correctly
+  // but unknown to the dictionary go in the list, so real typos stand out.
+  "cSpell.enabledFileTypes": {
+    "quarto": true
+  },
+  "cSpell.language": "en-GB,en-US",
+  "cSpell.words": [
+    "Bunne",
+    "Deng",
+    "Lijiayu",
+    "omics",
+    "qmd",
+    "scRNA",
+    "transcriptome",
+    "transcriptomic",
+    "transcriptomics"
+  ],
+
   // Generated folders are hidden from the file list and left out of searches.
   "files.exclude": {
     "_site": true,
