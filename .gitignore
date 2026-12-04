@@ -20,3 +20,6 @@ posts/**/outputs/
 *.h5ad
 *.pt
 *.ckpt
+
+# Second Git history used for the private backup (see .claude/backup-private.sh)
+/.git-private/
