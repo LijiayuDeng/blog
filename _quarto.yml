@@ -2,6 +2,10 @@ project:
   type: website
   render:
     - "*.qmd"
+  # Copied to the site as they are. The google*.html file proves to Google Search
+  # Console that this site is ours; removing it cancels the verification.
+  resources:
+    - googlefa415abae6a2dae6.html
 
 website:
   title: "Held Out"
