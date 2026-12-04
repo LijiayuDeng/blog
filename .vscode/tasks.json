@@ -1,0 +1,16 @@
+{
+  // Ctrl+Shift+B starts the preview that shows drafts. The Quarto extension's own
+  // Preview button cannot do this: it shows a post with `draft: true` as an empty page.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Preview blog (drafts visible)",
+      "type": "shell",
+      "command": "quarto preview --profile preview",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    }
+  ]
+}

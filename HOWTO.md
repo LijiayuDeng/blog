@@ -7,8 +7,10 @@
 用不带这个参数的 `quarto preview` 看草稿，会看到一张白页。
 
 用 VS Code 写：打开整个 `blog` 文件夹（不要只打开单个文件），装 Quarto 扩展。在 qmd 文件里右键选
-"Edit in Visual Mode" 可以像 Word 那样写。扩展自带的 Preview 按钮不带 `--profile preview`，
-用它看草稿是白页；看草稿用上面那条命令。
+"Edit in Visual Mode" 可以像 Word 那样写。看效果按 **Ctrl+Shift+B**：它启动带草稿的预览，并在浏览器里打开；之后每次保存，页面自动刷新。
+不用时在下方终端面板点垃圾桶图标关掉它。
+扩展自带的 Preview 按钮（编辑器右上角）不带 `--profile preview`，用它看草稿是一张空白页，
+深色模式下就是全黑。两种预览不要同时开，会互相抢文件。
 
 每篇文章在开头的 `categories` 里打两个标签，先领域、后类型，只用下面这些词：
 
