@@ -38,10 +38,6 @@ website:
   page-footer:
     center: "Views are my own and do not represent my university or research group.<br>Held Out · written with [Quarto](https://quarto.org)"
 
-# Adds the place-and-date line at the end of each post (see posts/_metadata.yml)
-filters:
-  - dateline.lua
-
 format:
   html:
     theme:
@@ -61,3 +57,7 @@ format:
     lang: en
     # Tells search engines the one official address of each page
     canonical-url: true
+    # Author / date block under the title, with a "Written in" entry added
+    # (the place comes from `location`, set for all posts in posts/_metadata.yml)
+    template-partials:
+      - _partials/title-metadata.html

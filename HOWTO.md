@@ -45,8 +45,9 @@ multi-omics 按数据归 `single-cell` 或 `genomics`。讲博客本身的文章
 - 表：在表的说明文字后面加 `{#tbl-名字}`，正文里写 `@tbl-名字`。
 - 公式：在 `$$ ... $$` 后面加 `{#eq-名字}`，正文里写 `@eq-名字`。
 - 每篇文章末尾自动有一个 Citation 小节，给出引用这篇文章用的 BibTeX。不想要的文章在开头写 `citation: false`。
-- 地点和日期：每篇文章末尾自动有一行 "Canberra, Australia · 4 December 2026"，日期取自开头的 `date`。
-  在别处写的文章，在开头加一行 `location: "Sydney, Australia"`；不想要这一行就写 `location: ""`。
+- 地点和日期：每篇文章标题下面自动有三项：Author、Published（取自开头的 `date`）、Written in（地点，
+  默认 Canberra, Australia）。在别处写的文章，在开头加一行 `location: "Sydney, Australia"`；
+  不想显示地点就写 `location: ""`。
 - 许可：文字和图是 CC BY 4.0，代码是 MIT，每篇文章末尾自动有 Reuse 小节。文章里用了别人的图、
   不能按 CC BY 再授权时，在那张图的说明文字里写明来源和它自己的许可。
 - 文章发布后做了更正，在开头加 `date-modified: 日期`，标题下面会显示修改日期。

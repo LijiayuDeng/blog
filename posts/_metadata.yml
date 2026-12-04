@@ -29,6 +29,6 @@ google-scholar: true
 # Code is under the MIT License; see the About page and the LICENSE file.
 license: "CC BY"
 
-# Where posts are written. Shown with the date in a closing line at the end of each
-# post (added by dateline.lua). A post written somewhere else sets its own `location`.
+# Where posts are written. Shown as "Written in" beside the author and date under
+# the title. A post written somewhere else sets its own `location`.
 location: "Canberra, Australia"
