@@ -55,7 +55,7 @@ multi-omics 按数据归 `single-cell` 或 `genomics`。讲博客本身的文章
 
 | 东西 | 放哪 | 进 git 吗 |
 |---|---|---|
-| 论文 PDF | `_papers/`，文件名用引用的 key | 不进（版权） |
+| 论文 PDF 和读书笔记 | `_papers/引用的key/`，里面是 `paper.pdf` 和 `notes.md` | 不进（版权；笔记是草稿） |
 | 数据集 | `_data/<数据集名>/`，在 `_data/README.md` 的表里登记来源 | 不进（太大，多数不许再分发） |
 | 文章正文、图、`references.bib` | 文章自己的文件夹 | 进 |
 | 跑实验的脚本 `run.py` | 文章自己的文件夹 | 进 |
