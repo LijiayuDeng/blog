@@ -87,11 +87,13 @@ hr { margin: 2.5rem auto; width: 30%; opacity: 0.35; }
   letter-spacing: 0.01em;
 }
 .navbar .nav-link { font-size: 0.95rem; }
+/* The footer carries the disclaimer, so it has to stay readable: muted, not faint. */
 .nav-footer {
   font-family: $font-family-sans-serif;
   font-size: 0.8rem;
-  opacity: 0.7;
 }
+.nav-footer, .nav-footer p, .nav-footer a, .nav-footer .nav-link { color: $muted; }
+.nav-footer a:hover { color: $link-color; }
 
 /* Table of contents in the margin */
 #TOC, .sidebar nav[role="doc-toc"] {

@@ -6,6 +6,7 @@ project:
   # Console that this site is ours; removing it cancels the verification.
   resources:
     - googlefa415abae6a2dae6.html
+    - apple-touch-icon.png
 
 website:
   title: "Held Out"
@@ -43,7 +44,6 @@ format:
     theme:
       light: [cosmo, theme.scss]
       dark: [cosmo, theme.scss, theme-dark.scss]
-    css: styles.css
     grid:
       body-width: 700px
       sidebar-width: 230px
@@ -57,6 +57,10 @@ format:
     lang: en
     # Tells search engines the one official address of each page
     canonical-url: true
+    # Icon used when the site is saved to an iPhone or iPad home screen
+    include-in-header:
+      - text: |
+          <link rel="apple-touch-icon" href="https://lijiayudeng.github.io/blog/apple-touch-icon.png">
     # Author / date block under the title, with a "Written in" entry added
     # (the place comes from `location`, set for all posts in posts/_metadata.yml)
     template-partials:

@@ -4,6 +4,10 @@ pagetitle: "Held Out"
 description-meta: "Notes and opinions on machine learning, from detailed write-ups to short takes."
 open-graph:
   description: "Notes and opinions on machine learning, from detailed write-ups to short takes."
+twitter-card:
+  description: "Notes and opinions on machine learning, from detailed write-ups to short takes."
+# The post list has no formulas, so the home page skips loading the maths library
+html-math-method: plain
 toc: false
 listing:
   contents: posts
@@ -16,6 +20,11 @@ listing:
   filter-ui: false
   feed: true
 ---
+
+```{=html}
+<!-- Page heading for screen readers and search engines; not shown on screen -->
+<h1 class="visually-hidden">Held Out</h1>
+```
 
 ::: {.home-intro}
 *Held out*: the data a model never sees until it is tested.
