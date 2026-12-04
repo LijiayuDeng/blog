@@ -7,6 +7,9 @@ project:
   resources:
     - googlefa415abae6a2dae6.html
     - apple-touch-icon.png
+    # Licence texts of the fonts. The font files themselves are copied by Quarto,
+    # because theme.scss refers to them.
+    - "fonts/*.txt"
 
 website:
   title: "Held Out"
