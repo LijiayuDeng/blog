@@ -27,6 +27,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
@@ -52,9 +53,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-519c9777843f9f6e1547d7b5585c8bae.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-76ae48c401c06a631f0b37791cff2bcf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-734f61ab3973eb81038c45edb8c441a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-76ae48c401c06a631f0b37791cff2bcf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6930773fffe15fa1ee082a5ab22c5463.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ed59966a85814d4ee9ed51d37a2ad3e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6930773fffe15fa1ee082a5ab22c5463.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,38 +106,9 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+<link rel="apple-touch-icon" href="https://lijiayudeng.github.io/blog/apple-touch-icon.png">
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
-<link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/rss+xml" title="Held Out" href="index.xml" data-external="1"><meta property="og:title" content="Held Out">
 <meta property="og:description" content="Notes and opinions on machine learning, from detailed write-ups to short takes.">
 <meta property="og:image" content="https://lijiayudeng.github.io/blog/social-card.png">
@@ -145,6 +117,7 @@ window.Quarto = {
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Held Out">
+<meta name="twitter:description" content="Notes and opinions on machine learning, from detailed write-ups to short takes.">
 <meta name="twitter:image" content="https://lijiayudeng.github.io/blog/social-card.png">
 <meta name="twitter:image:alt" content="Held Out: four dots in a square, one of them hollow">
 <meta name="twitter:card" content="summary_large_image">
@@ -376,6 +349,8 @@ window.Quarto = {
 
 
 
+<!-- Page heading for screen readers and search engines; not shown on screen -->
+<h1 class="visually-hidden">Held Out</h1>
 <div class="home-intro">
 <p><em>Held out</em>: the data a model never sees until it is tested. Here I test myself the same way: I read a paper or learn a method in machine learning, then explain it in my own words. <a href="./about.html">About the author</a></p>
 </div>
