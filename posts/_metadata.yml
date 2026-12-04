@@ -28,3 +28,7 @@ google-scholar: true
 # Licence for the text and figures, shown in a "Reuse" block at the end of each post.
 # Code is under the MIT License; see the About page and the LICENSE file.
 license: "CC BY"
+
+# Where posts are written. Shown with the date in a closing line at the end of each
+# post (added by dateline.lua). A post written somewhere else sets its own `location`.
+location: "Canberra, Australia"

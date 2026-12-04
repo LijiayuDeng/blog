@@ -307,3 +307,13 @@ a.footnote-ref { padding: 0 0.1em; }
 .callout .callout-title-container { font-family: $font-family-sans-serif; }
 
 ::selection { background: rgba($link-color, 0.22); }
+
+/* Closing line of a post: place and date of writing */
+.post-dateline {
+  margin-top: 2.5rem;
+  text-align: right;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: $muted;
+}
+.post-dateline p { margin-bottom: 0; }

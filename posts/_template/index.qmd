@@ -9,6 +9,7 @@ date: 2026-01-01
 categories: [single-cell, paper-notes]
 description: "One sentence shown in the post list."
 bibliography: references.bib
+# location: "Sydney, Australia"   # only when the post was written somewhere other than Canberra
 draft: true
 ---
 
