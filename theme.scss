@@ -349,6 +349,9 @@ main.content figure.quarto-float figcaption {
   line-height: 1.5;
   color: $muted;
 }
+/* A long link in a margin note (the DOI of a reference) breaks onto the next line
+   instead of sticking out past the edge of the page. */
+.column-margin a, .margin-caption a, aside.footnotes a { overflow-wrap: anywhere; }
 a.footnote-ref, .footnote-ref sup { text-decoration: none !important; }
 a.footnote-ref { padding: 0 0.1em; }
 
