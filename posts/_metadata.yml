@@ -13,9 +13,11 @@ title-block-banner: true
 # Date as 4 December 2026
 date-format: "D MMMM YYYY"
 
-# Footnotes and citations sit in the margin beside the text (below it on phones)
+# Footnotes sit in the margin beside the text (below it on phones)
 reference-location: margin
-citation-location: margin
+# The reference list goes at the end of the post, as in a journal article. Pointing at a
+# citation in the text shows the full reference in a small pop-up.
+citation-location: document
 
 # Table of contents on the left, so the right margin is free for notes
 toc-location: left

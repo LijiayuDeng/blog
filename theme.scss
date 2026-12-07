@@ -361,6 +361,8 @@ a.footnote-ref { padding: 0 0.1em; }
   color: $muted;
 }
 #quarto-appendix.default { border-top: $rule; }
+/* A little air between the entries of the reference list */
+#quarto-appendix .csl-entry { margin-bottom: 0.5rem; }
 #quarto-appendix h2 {
   font-family: $font-family-sans-serif;
   font-size: 0.72rem;

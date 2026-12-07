@@ -39,7 +39,7 @@ multi-omics 按数据归 `single-cell` 或 `genomics`。讲博客本身的文章
 ## 引用论文、给图表和公式编号
 
 - 引用论文：把论文的 BibTeX 条目贴进文章文件夹里的 `references.bib`，正文里写 `[@条目的key]`
-  或 `@条目的key`。宽屏上参考文献显示在页边。文章开头要有 `bibliography: references.bib`（模板里已有）。
+  或 `@条目的key`。参考文献列表自动排在文章末尾；鼠标指到正文里的引用上，会弹出完整的文献信息。文章开头要有 `bibliography: references.bib`（模板里已有）。
 - 图：`![说明文字](figure.png){#fig-名字 fig-alt="给看不到图的读者的描述"}`，正文里写 `@fig-名字`，
   会变成 "Figure 1" 并带链接。点图可以放大。
 - 表：在表的说明文字后面加 `{#tbl-名字}`，正文里写 `@tbl-名字`。
