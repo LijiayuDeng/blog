@@ -1,0 +1,10 @@
+key,value
+total_words,9745
+modal_total,253
+modal_per_1000_words,26.0
+evaluation_words,508
+evaluation_share_percent,5.2
+pdf_pages,19
+pdf_sha256,a9fd457c3d5d9e42c54855925d946c1c976dae217e0fc1970274461701abc2e7
+python,3.12.10
+pypdf,7.3.0

@@ -1,0 +1,283 @@
+---
+title: "What would count as a virtual cell?"
+date: 2026-12-07
+categories: [single-cell, paper-notes]
+description: "Notes on Bunne et al. (2024): what an AI virtual cell is supposed to do, and how the paper says we would know we have one."
+bibliography: references.bib
+---
+
+```{python}
+#| echo: false
+# Everything below reads the small tables written by run.py. Nothing is computed here
+# except formatting.
+import csv
+from pathlib import Path
+
+results = Path("results")
+
+def rows(name):
+    with open(results / name, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+summary = {r["key"]: r["value"] for r in rows("summary.csv")}
+modal = [(r["verb"], int(r["count"]), r["per_1000_words"]) for r in rows("modal_verbs.csv")]
+we = rows("we_verbs.csv")
+
+total_words = f"{int(summary['total_words']):,}"
+modal_total = summary["modal_total"]
+modal_rate = f"{float(summary['modal_per_1000_words']):.0f}"
+ev_words = summary["evaluation_words"]
+ev_share = f"{float(summary['evaluation_share_percent']):.0f}"
+```
+
+This post reads the 2024 *Cell* Perspective by @bunne2024virtualcell with two questions.
+What must a model do before we call it a virtual cell? And how would we know that one does?
+
+## The proposal in one picture
+
+The paper is a Perspective. It reports no experiments and no trained model. It grew out of
+community discussions, including a workshop hosted by the Chan Zuckerberg Initiative, and
+its stated aim is to start a shared research agenda. So it should be read as a proposal
+and judged as one: is the target well defined, and is there a way to check progress?
+
+The authors define an AI virtual cell (AIVC) as a large neural network model, spanning
+several scales and data types, that represents and simulates molecules, cells and tissues
+across many states. @fig-design shows the design they propose.
+
+::: {#fig-design}
+
+```{=html}
+<!-- On a phone the drawing keeps a readable size and scrolls sideways. -->
+<div style="overflow-x:auto;">
+<svg viewBox="0 0 520 296" role="img" aria-labelledby="fig-design-title"
+     style="display:block; width:100%; min-width:470px; max-width:560px; margin:0 auto; color:inherit; font-family:var(--bs-font-sans-serif);">
+  <title id="fig-design-title">Three kinds of data feed three universal representations, molecular, cellular and multicellular, each built on the one before. A manipulator and a decoder work on the cellular representation.</title>
+  <defs>
+    <marker id="fig-design-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="currentColor" fill-opacity="0.6"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2">
+    <rect x="10" y="8" width="150" height="52" rx="6"/>
+    <rect x="185" y="8" width="150" height="52" rx="6"/>
+    <rect x="360" y="8" width="150" height="52" rx="6"/>
+    <rect x="10" y="222" width="150" height="52" rx="6" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="var(--bs-link-color, #1f6f8b)" fill-opacity="0.13" stroke="var(--bs-link-color, #1f6f8b)" stroke-width="1.5">
+    <rect x="10" y="112" width="150" height="52" rx="6"/>
+    <rect x="185" y="112" width="150" height="52" rx="6"/>
+    <rect x="360" y="112" width="150" height="52" rx="6"/>
+  </g>
+  <g fill="none" stroke="var(--bs-link-color, #1f6f8b)" stroke-width="1.5">
+    <rect x="185" y="222" width="150" height="52" rx="26"/>
+    <rect x="360" y="222" width="150" height="52" rx="26"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4" marker-end="url(#fig-design-arrow)">
+    <line x1="85" y1="62" x2="85" y2="108"/>
+    <line x1="260" y1="62" x2="260" y2="108"/>
+    <line x1="435" y1="62" x2="435" y2="108"/>
+    <line x1="162" y1="138" x2="181" y2="138"/>
+    <line x1="337" y1="138" x2="356" y2="138"/>
+    <line x1="260" y1="166" x2="260" y2="218"/>
+    <line x1="162" y1="248" x2="181" y2="248"/>
+    <line x1="337" y1="248" x2="356" y2="248"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="13" font-weight="600">
+    <text x="85" y="30">Sequences</text>
+    <text x="260" y="30">Single-cell omics</text>
+    <text x="435" y="30">Spatial profiling</text>
+    <text x="85" y="134">Molecular UR</text>
+    <text x="260" y="134">Cellular UR</text>
+    <text x="435" y="134">Multicellular UR</text>
+    <text x="85" y="244">A perturbation</text>
+    <text x="260" y="244">Manipulator</text>
+    <text x="435" y="244">Decoder</text>
+  </g>
+  <g fill="currentColor" fill-opacity="0.78" text-anchor="middle" font-size="12">
+    <text x="85" y="48">DNA, RNA, protein</text>
+    <text x="260" y="48">and cell imaging</text>
+    <text x="435" y="48">and tissue imaging</text>
+    <text x="85" y="152">molecules</text>
+    <text x="260" y="152">single cells</text>
+    <text x="435" y="152">cells in a tissue</text>
+    <text x="85" y="262">a drug, a gene edit</text>
+    <text x="260" y="262">UR → changed UR</text>
+    <text x="435" y="262">UR → readable output</text>
+  </g>
+  <g fill="currentColor" fill-opacity="0.62" font-size="11.5">
+    <text x="10" y="78">Data</text>
+    <text x="10" y="182">Universal representations (URs)</text>
+    <text x="185" y="290">Virtual instruments</text>
+  </g>
+</svg>
+</div>
+```
+
+The design proposed in the paper, simplified. Read it from top to bottom. Each kind of
+data feeds one universal representation (an embedding), and each representation is built
+on the one to its left. Virtual instruments are neural networks that work on the
+embeddings: a manipulator predicts how a representation changes, for example after a
+perturbation, and a decoder turns a representation into something a person can read.
+Redrawn and simplified from Figure 2 of @bunne2024virtualcell, which is published under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+:::
+
+The authors expect the cellular representation to rely on transcriptomics at first,
+because that is the data that exists. They ask three things of the finished model.
+
+1. **A universal representation.** Data from any species, measurement type or context
+   maps into one shared embedding space, which should also cover cell states that were
+   not in the training data.
+2. **Prediction of behaviour.** The model predicts how a cell responds to a perturbation
+   that was never tested in the lab, in a specific cellular context, and proposes likely
+   causes of a phenotype, with uncertainty.
+3. **Experiments in silico.** The model runs virtual screens too large for the lab, and
+   reports its own confidence, so that it can suggest which real experiment to run next.
+
+## How the paper says we would know
+
+The evaluation section opens by saying that the more important question may not be how to
+build these models but "how do we build trust in their competence and fidelity?"
+It then proposes two things to measure.
+
+- **Generalisation.** Performance in unseen contexts, such as new cell types and new
+  genetic backgrounds. The suggested test is cross-modal reconstruction: for example,
+  predict the gene expression of a cell the model has not seen from its morphology.
+  The authors call benchmarks of this kind an immediate priority.
+- **New biology.** Whether the model produces hypotheses that can be tested, checked
+  against phenotypes that an experiment can verify: growth rate, molecular profiles,
+  disrupted protein-protein interactions, transcription factor binding.
+
+The paper also raises a difficulty with its own first criterion. In biology it is hard to
+say what "out of distribution" means. A new molecule has homologs in the training data. A
+new cell type reuses gene programs found in known cell types. On this view, real
+extrapolation may be limited to things that do not occur in nature, such as designed
+proteins.
+
+The section does not name a benchmark dataset for virtual cells, a metric or a pass mark.
+Box 1 lists the design of metrics and evaluation data as an open challenge. The section
+ends with a question it leaves open: whether statistical measures of performance are
+enough, or whether interpretability and causality should be required. It is
+`{python} ev_words` words long, about `{python} ev_share`% of the article.
+
+## A quick count
+
+A count of the verbs shows how the article speaks. The text counted runs from the
+Introduction to the end of the Outlook, with the three boxes and the two figure captions:
+`{python} total_words` words. @fig-verbs shows the modal verbs in it.
+
+::: {#fig-verbs}
+
+```{python}
+#| echo: false
+#| output: asis
+top = max(n for _, n, _ in modal)
+bars = "\n".join(
+    f'<div class="vc-row" title="{v}: {n} times, {rate} per 1,000 words">'
+    f'<span class="vc-label"><em>{v}</em></span>'
+    f'<span class="vc-track"><span class="vc-bar" style="width:calc((100% - 2.4rem) * {n / top:.3f})"></span>'
+    f'<span class="vc-value">{n}</span></span></div>'
+    for v, n, rate in modal
+)
+print(f"""```{{=html}}
+<style>
+.vc {{ font-family: var(--bs-font-sans-serif); font-size: 0.92rem; max-width: 32rem; margin: 0 auto; }}
+.vc-row {{ display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; column-gap: 0.6rem; padding: 0.22rem 0; }}
+.vc-label {{ text-align: right; }}
+.vc-track {{ display: flex; align-items: center; column-gap: 0.45rem; }}
+.vc-bar {{ flex: none; height: 0.8rem; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--bs-link-color, #1f6f8b); }}
+.vc-value {{ font-variant-numeric: tabular-nums; }}
+</style>
+<div class="vc" role="list" aria-label="Modal verbs in the article and how often each appears">
+{bars}
+</div>
+```""")
+```
+
+How often each modal verb appears in the article. Each bar is one verb and a longer bar
+means the verb appears more often; the number at the end is the count. Together they come
+to `{python} modal_total`, about `{python} modal_rate` in every 1,000 words.
+
+:::
+
+@tbl-we looks at sentences where the authors speak as "we".
+
+::: {#tbl-we}
+
+```{python}
+#| echo: false
+#| output: asis
+names = {"result": "Reports a result", "view": "States a view"}
+print("| Kind of statement | \"we\" followed by | Times found |")
+print("|:--|:--|--:|")
+for kind, name in names.items():
+    found = [(r["verb"], int(r["count"])) for r in we if r["kind"] == kind]
+    verbs = ", ".join(f"*{v}*" for v, _ in found)
+    print(f"| {name} | {verbs} | {sum(n for _, n in found)} |")
+```
+
+Sentences in which "we" is followed by a verb that reports a result, or by one that
+states a view. One word is allowed in between, as in "we now show".
+
+:::
+
+None of this is a fault in itself. A Perspective has no results to report, and the count
+only makes that visible. The script that produced these numbers is [run.py](run.py).
+
+## What I doubt
+
+The paper does give a framework for building an AI virtual cell. But it was published in
+December 2024, and it is now December 2026. I still cannot find a model that does what it
+describes. Take the universal representation: most models are still trained on their own
+kind of data and do not cross modalities. Judged by the progress of the past two years,
+the goal still looks like a dream.
+
+The most important evidence for me comes from perturbation prediction, which is the second
+thing the paper asks of a virtual cell. In these experiments CRISPR is used to knock down
+genes, and the cells are then sequenced to see how their state changes. Linear regression,
+or even a simple mean baseline, performs very well here. Deep learning models have not
+shown that they can outperform these simple baselines [@ahlmann2025baselines; @csendes2025benchmarking].
+
+The 2026 Virtual Cell Challenge points the same way [@arc2026wrapup]. The winning entry
+was a statistical method, not a deep learning model: it took perturbation responses
+measured in other cell lines, weighted them, and transferred them to cell lines it had
+never seen. The entry in third place did use a foundation model, but only to select and
+scale measured effects.
+
+Scale alone may not fix this. Larger protein language models such as ESM-2 do not
+necessarily do better on downstream tasks than medium-sized ones [@vieira2025medium].
+
+## What would count
+
+This field moves very fast, so the exact meaning of "AI virtual cell" will keep changing.
+In 2024, foundation models such as scGPT were pre-trained on large collections of cells and
+then had to be fine-tuned before they could predict a perturbation [@cui2024scgpt]. More
+recent models, such as State, are trained to predict perturbation effects directly, across
+sets of cells [@adduri2026state]. In two or three years the architectures have changed a
+lot.
+
+Computational scientists usually judge these models by scores such as Pearson delta or
+MSE. But imagine you are the one running the experiment. What do you care about? I believe
+experimental scientists care most about one thing: the mechanism. So we cannot just fit
+the dataset. We have to make the model more interpretable, and we have to test whether it
+really knows the biology. Each score is one-sided. No single score can tell us whether a
+model is closer to the true biology. A recent benchmark that used 24 metrics came to a
+similar view: different metrics pick up different biological signals [@li2026comparison].
+
+Here is the kind of thing I mean. Knocking down one gene changes a series of other genes,
+for example along a pathway. Published benchmarks find that current models struggle to
+predict anything beyond what is common to all perturbations [@vinastorne2026systema], and
+that none of them generalises consistently across cell types [@li2026comparison]. To me
+this looks like remembering the cell lines a model was trained on, not learning the
+mechanism behind those changes.
+
+## What I agree with
+
+I do love the idea of a universal representation. It would work like a protocol: everyone
+could use it and read it, and it would standardise the whole field.
+
+But it is hard, especially when many modalities have to be integrated. How do we measure
+what each modality contributes? How do we combine them? How do we stop one modality from
+dominating what the model learns? The paper does not say how to balance modalities inside
+the model, but I think this matters if we want a representation that is truly universal.
