@@ -1,10 +1,59 @@
 [
   {
-    "objectID": "posts/2026-12-04-hello/index.html",
-    "href": "posts/2026-12-04-hello/index.html",
-    "title": "Why this blog",
+    "objectID": "posts/2026-12-07-ai-virtual-cell/index.html",
+    "href": "posts/2026-12-07-ai-virtual-cell/index.html",
+    "title": "What would count as a virtual cell?",
     "section": "",
-    "text": "This post answers one question: why write a public blog when private notes are easier?\nBecause private notes let me cheat. In my own notes I can write “the method is basically X” and move on, and nobody asks what “basically” is hiding. A post that someone else might read has to define its terms, say where each number comes from, and admit what I am not sure about. If I cannot write that post, I have not understood the paper yet.\nPosts come in four kinds:\n\nPaper notes: what a paper asks, what it does, and whether the evidence supports the claim.\nExplainers: one method, built up from the beginning, with the maths and a short piece of code.\nSmall reproductions: the main result of a paper, rebuilt on public data in a script short enough to read.\nOpinions: a few paragraphs with my view on a paper, a result or a trend.\n\nPosts about what I work on will usually be the detailed ones, and posts about the rest of AI will usually be opinions. Neither is a rule.\nWhat I am working on now, and the topics I follow, are on the About page. New posts arrive through the RSS feed.\n\n\n\nReuseCC BY 4.0"
+    "text": "This post reads the 2024 Cell Perspective by Bunne et al. (2024) with two questions. What must a model do before we call it a virtual cell? And how would we know that one does?"
+  },
+  {
+    "objectID": "posts/2026-12-07-ai-virtual-cell/index.html#the-proposal-in-one-picture",
+    "href": "posts/2026-12-07-ai-virtual-cell/index.html#the-proposal-in-one-picture",
+    "title": "What would count as a virtual cell?",
+    "section": "The proposal in one picture",
+    "text": "The proposal in one picture\nThe paper is a Perspective. It reports no experiments and no trained model. It grew out of community discussions, including a workshop hosted by the Chan Zuckerberg Initiative, and its stated aim is to start a shared research agenda. So it should be read as a proposal and judged as one: is the target well defined, and is there a way to check progress?\nThe authors define an AI virtual cell (AIVC) as a large neural network model, spanning several scales and data types, that represents and simulates molecules, cells and tissues across many states. Figure 1 shows the design they propose.\n\n\n\n\n\n\n  Three kinds of data feed three universal representations, molecular, cellular and multicellular, each built on the one before. A manipulator and a decoder work on the cellular representation.\n  \n    \n      \n    \n  \n  \n    \n    \n    \n    \n  \n  \n    \n    \n    \n  \n  \n    \n    \n  \n  \n    \n    \n    \n    \n    \n    \n    \n    \n  \n  \n    Sequences\n    Single-cell omics\n    Spatial profiling\n    Molecular UR\n    Cellular UR\n    Multicellular UR\n    A perturbation\n    Manipulator\n    Decoder\n  \n  \n    DNA, RNA, protein\n    and cell imaging\n    and tissue imaging\n    molecules\n    single cells\n    cells in a tissue\n    a drug, a gene edit\n    UR → changed UR\n    UR → readable output\n  \n  \n    Data\n    Universal representations (URs)\n    Virtual instruments\n  \n\n\n\n\nFigure 1: The design proposed in the paper, simplified. Read it from top to bottom. Each kind of data feeds one universal representation (an embedding), and each representation is built on the one to its left. Virtual instruments are neural networks that work on the embeddings: a manipulator predicts how a representation changes, for example after a perturbation, and a decoder turns a representation into something a person can read. Redrawn and simplified from Figure 2 of Bunne et al. (2024), which is published under CC BY 4.0.\n\n\n\nThe authors expect the cellular representation to rely on transcriptomics at first, because that is the data that exists. They ask three things of the finished model.\n\nA universal representation. Data from any species, measurement type or context maps into one shared embedding space, which should also cover cell states that were not in the training data.\nPrediction of behaviour. The model predicts how a cell responds to a perturbation that was never tested in the lab, in a specific cellular context, and proposes likely causes of a phenotype, with uncertainty.\nExperiments in silico. The model runs virtual screens too large for the lab, and reports its own confidence, so that it can suggest which real experiment to run next."
+  },
+  {
+    "objectID": "posts/2026-12-07-ai-virtual-cell/index.html#how-the-paper-says-we-would-know",
+    "href": "posts/2026-12-07-ai-virtual-cell/index.html#how-the-paper-says-we-would-know",
+    "title": "What would count as a virtual cell?",
+    "section": "How the paper says we would know",
+    "text": "How the paper says we would know\nThe evaluation section opens by saying that the more important question may not be how to build these models but “how do we build trust in their competence and fidelity?” It then proposes two things to measure.\n\nGeneralisation. Performance in unseen contexts, such as new cell types and new genetic backgrounds. The suggested test is cross-modal reconstruction: for example, predict the gene expression of a cell the model has not seen from its morphology. The authors call benchmarks of this kind an immediate priority.\nNew biology. Whether the model produces hypotheses that can be tested, checked against phenotypes that an experiment can verify: growth rate, molecular profiles, disrupted protein-protein interactions, transcription factor binding.\n\nThe paper also raises a difficulty with its own first criterion. In biology it is hard to say what “out of distribution” means. A new molecule has homologs in the training data. A new cell type reuses gene programs found in known cell types. On this view, real extrapolation may be limited to things that do not occur in nature, such as designed proteins.\nThe section does not name a benchmark dataset for virtual cells, a metric or a pass mark. Box 1 lists the design of metrics and evaluation data as an open challenge. The section ends with a question it leaves open: whether statistical measures of performance are enough, or whether interpretability and causality should be required. It is 508 words long, about 5% of the article."
+  },
+  {
+    "objectID": "posts/2026-12-07-ai-virtual-cell/index.html#a-quick-count",
+    "href": "posts/2026-12-07-ai-virtual-cell/index.html#a-quick-count",
+    "title": "What would count as a virtual cell?",
+    "section": "A quick count",
+    "text": "A quick count\nA count of the verbs shows how the article speaks. The text counted runs from the Introduction to the end of the Outlook, with the three boxes and the two figure captions: 9,745 words. Figure 2 shows the modal verbs in it.\n\n\n\n\n\ncan63\nwill50\ncould48\nshould27\nmay20\nwould19\nmust19\nmight7\n\n\n\nFigure 2: How often each modal verb appears in the article. Each bar is one verb and a longer bar means the verb appears more often; the number at the end is the count. Together they come to 253, about 26 in every 1,000 words.\n\n\n\nTable 1 looks at sentences where the authors speak as “we”.\n\n\n\nTable 1: Sentences in which “we” is followed by a verb that reports a result, or by one that states a view. One word is allowed in between, as in “we now show”.\n\n\n\n\n\n\n\n\n\n\nKind of statement\n“we” followed by\nTimes found\n\n\n\n\nReports a result\nshow, demonstrate, find, found, observe, report, measure, prove\n0\n\n\nStates a view\nargue, believe, posit, envision, foresee, expect, suggest, advocate\n14\n\n\n\n\n\n\nNone of this is a fault in itself. A Perspective has no results to report, and the count only makes that visible. The script that produced these numbers is run.py."
+  },
+  {
+    "objectID": "posts/2026-12-07-ai-virtual-cell/index.html#what-i-doubt",
+    "href": "posts/2026-12-07-ai-virtual-cell/index.html#what-i-doubt",
+    "title": "What would count as a virtual cell?",
+    "section": "What I doubt",
+    "text": "What I doubt\nThe paper does give a framework for building an AI virtual cell. But it was published in December 2024, and it is now December 2026. I still cannot find a model that does what it describes. Take the universal representation: most models are still trained on their own kind of data and do not cross modalities. Judged by the progress of the past two years, the goal still looks like a dream.\nThe most important evidence for me comes from perturbation prediction, which is the second thing the paper asks of a virtual cell. In these experiments CRISPR is used to knock down genes, and the cells are then sequenced to see how their state changes. Linear regression, or even a simple mean baseline, performs very well here. Deep learning models have not shown that they can outperform these simple baselines (Ahlmann-Eltze et al. 2025; Csendes et al. 2025).\nThe 2026 Virtual Cell Challenge points the same way (Arc Institute 2026). The winning entry was a statistical method, not a deep learning model: it took perturbation responses measured in other cell lines, weighted them, and transferred them to cell lines it had never seen. The entry in third place did use a foundation model, but only to select and scale measured effects.\nScale alone may not fix this. Larger protein language models such as ESM-2 do not necessarily do better on downstream tasks than medium-sized ones (Vieira et al. 2025)."
+  },
+  {
+    "objectID": "posts/2026-12-07-ai-virtual-cell/index.html#what-would-count",
+    "href": "posts/2026-12-07-ai-virtual-cell/index.html#what-would-count",
+    "title": "What would count as a virtual cell?",
+    "section": "What would count",
+    "text": "What would count\nThis field moves very fast, so the exact meaning of “AI virtual cell” will keep changing. In 2024, foundation models such as scGPT were pre-trained on large collections of cells and then had to be fine-tuned before they could predict a perturbation (Cui et al. 2024). More recent models, such as State, are trained to predict perturbation effects directly, across sets of cells (Adduri et al. 2026). In two or three years the architectures have changed a lot.\nComputational scientists usually judge these models by scores such as Pearson delta or MSE. But imagine you are the one running the experiment. What do you care about? I believe experimental scientists care most about one thing: the mechanism. So we cannot just fit the dataset. We have to make the model more interpretable, and we have to test whether it really knows the biology. Each score is one-sided. No single score can tell us whether a model is closer to the true biology. A recent benchmark that used 24 metrics came to a similar view: different metrics pick up different biological signals (Li et al. 2026).\nHere is the kind of thing I mean. Knocking down one gene changes a series of other genes, for example along a pathway. Published benchmarks find that current models struggle to predict anything beyond what is common to all perturbations (Viñas Torné et al. 2026), and that none of them generalises consistently across cell types (Li et al. 2026). To me this looks like remembering the cell lines a model was trained on, not learning the mechanism behind those changes."
+  },
+  {
+    "objectID": "posts/2026-12-07-ai-virtual-cell/index.html#what-i-agree-with",
+    "href": "posts/2026-12-07-ai-virtual-cell/index.html#what-i-agree-with",
+    "title": "What would count as a virtual cell?",
+    "section": "What I agree with",
+    "text": "What I agree with\nI do love the idea of a universal representation. It would work like a protocol: everyone could use it and read it, and it would standardise the whole field.\nBut it is hard, especially when many modalities have to be integrated. How do we measure what each modality contributes? How do we combine them? How do we stop one modality from dominating what the model learns? The paper does not say how to balance modalities inside the model, but I think this matters if we want a representation that is truly universal."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Held Out",
+    "section": "",
+    "text": "Held Out\n\nHeld out: the data a model never sees until it is tested. Here I test myself the same way: I read a paper or learn a method in machine learning, then explain it in my own words. About the author\n\n\n\n\n\n\n\n\n\n\nWhat would count as a virtual cell?\n\n\n\nsingle-cell\n\npaper-notes\n\n\n\n\nNotes on Bunne et al. (2024): what an AI virtual cell is supposed to do, and how the paper says we would know we have one.\n\n\n\n\n\n\n7 Dec 2026\n\n10 min\n\n\n\n\n\n\nWhy this blog\n\n\n\nmeta\n\n\n\n\nWhy I keep public notes instead of private ones, and what kinds of posts to expect.\n\n\n\n\n\n\n4 Dec 2026\n\n1 min\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -56,10 +105,10 @@
     "text": "Contact\nGitHub: LijiayuDeng"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Held Out",
+    "objectID": "posts/2026-12-04-hello/index.html",
+    "href": "posts/2026-12-04-hello/index.html",
+    "title": "Why this blog",
     "section": "",
-    "text": "Held Out\n\nHeld out: the data a model never sees until it is tested. Here I test myself the same way: I read a paper or learn a method in machine learning, then explain it in my own words. About the author\n\n\n\n\n\n\n\n\n\n\nWhy this blog\n\n\n\nmeta\n\n\n\n\nWhy I keep public notes instead of private ones, and what kinds of posts to expect.\n\n\n\n\n\n\n4 Dec 2026\n\n1 min\n\n\n\n\nNo matching items"
+    "text": "This post answers one question: why write a public blog when private notes are easier?\nBecause private notes let me cheat. In my own notes I can write “the method is basically X” and move on, and nobody asks what “basically” is hiding. A post that someone else might read has to define its terms, say where each number comes from, and admit what I am not sure about. If I cannot write that post, I have not understood the paper yet.\nPosts come in four kinds:\n\nPaper notes: what a paper asks, what it does, and whether the evidence supports the claim.\nExplainers: one method, built up from the beginning, with the maths and a short piece of code.\nSmall reproductions: the main result of a paper, rebuilt on public data in a script short enough to read.\nOpinions: a few paragraphs with my view on a paper, a result or a trend.\n\nPosts about what I work on will usually be the detailed ones, and posts about the rest of AI will usually be opinions. Neither is a rule.\nWhat I am working on now, and the topics I follow, are on the About page. New posts arrive through the RSS feed.\n\n\n\nReuseCC BY 4.0"
   }
 ]
