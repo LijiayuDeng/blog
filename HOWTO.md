@@ -2,7 +2,7 @@
 
 写文章：把 `posts/_template` 复制成 `posts/YYYY-MM-DD-short-name`，改 `index.qmd`，写完删掉 `draft: true`。
 
-带 `draft: true` 的文章是草稿：发布时它是一张空白页，也不进首页列表、RSS 和搜索，所以没写完的文章不会被误发。
+带 `draft: true` 的文章是草稿：发布时它的页面和图都不会放到网站上，也不进首页列表、RSS 和搜索，所以没写完的文章不会被误发。
 草稿只在下面这条带 `--profile preview` 的预览命令里才显示（页面顶上有一条 Draft 标记）；
 用不带这个参数的 `quarto preview` 看草稿，会看到一张白页。
 

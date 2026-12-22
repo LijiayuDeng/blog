@@ -2,6 +2,8 @@ project:
   type: website
   render:
     - "*.qmd"
+  # After each full build, delete whatever a post marked `draft: true` left in the site.
+  post-render: _scripts/drop-drafts.ts
   # Copied to the site as they are. The google*.html file proves to Google Search
   # Console that this site is ours; removing it cancels the verification.
   resources:
