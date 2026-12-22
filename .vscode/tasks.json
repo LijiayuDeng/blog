@@ -1,6 +1,7 @@
 {
-  // Ctrl+Shift+B starts the preview that shows drafts. The Quarto extension's own
-  // Preview button cannot do this: it shows a post with `draft: true` as an empty page.
+  // Cmd+Shift+B (Ctrl+Shift+B on Windows) starts the preview that shows drafts. The Quarto
+  // extension's own Preview button cannot do this: it shows a post with `draft: true` as an
+  // empty page.
   "version": "2.0.0",
   "tasks": [
     {

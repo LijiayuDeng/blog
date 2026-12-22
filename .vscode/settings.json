@@ -1,6 +1,7 @@
 {
   // Code in posts runs with the blog's own environment, not the system Python.
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  // This is the folder, not the program inside it, so it works on macOS and Windows.
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
 
   // Long lines in a post wrap at the window edge instead of running off screen.
   "[quarto]": {

@@ -7,7 +7,7 @@
 用不带这个参数的 `quarto preview` 看草稿，会看到一张白页。
 
 用 VS Code 写：打开整个 `blog` 文件夹（不要只打开单个文件），装 Quarto 扩展。在 qmd 文件里右键选
-"Edit in Visual Mode" 可以像 Word 那样写。看效果按 **Ctrl+Shift+B**：它启动带草稿的预览，并在浏览器里打开；之后每次保存，页面自动刷新。
+"Edit in Visual Mode" 可以像 Word 那样写。看效果按 **Cmd+Shift+B**（Windows 上是 Ctrl+Shift+B）：它启动带草稿的预览，并在浏览器里打开；之后每次保存，页面自动刷新。
 不用时在下方终端面板点垃圾桶图标关掉它。
 扩展自带的 Preview 按钮（编辑器右上角）不带 `--profile preview`，用它看草稿是一张空白页，
 深色模式下就是全黑。两种预览不要同时开，会互相抢文件。
@@ -78,13 +78,17 @@ multi-omics 按数据归 `single-cell` 或 `genomics`。讲博客本身的文章
 
 给这个环境装新的包：
 
-    .venv\Scripts\python.exe -m pip install 包名
+    .venv/bin/python -m pip install 包名
 
 `requirements.txt` 记录了当前装的版本。`.venv` 和 `_environment.local` 不进 git；
 换电脑或移动文件夹后，重建环境并把 `_environment.local` 里的路径改成新位置：
 
-    python -m venv .venv
-    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    python3.12 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+
+`_environment.local` 只有一行：`QUARTO_PYTHON=博客文件夹的完整路径/.venv/bin/python`。
+Mac 自带的 `python3` 太旧，装不了这些包，所以上面写的是 `python3.12`。
+在 Windows 上，把 `.venv/bin/python` 都换成 `.venv\Scripts\python.exe`。
 
 执行结果缓存在 `_freeze/`（要进 git），所以没改过的文章不会重跑。
 
